@@ -1,0 +1,4 @@
+bcrypt
+pytest
+bandit
+Flask==3.0.0

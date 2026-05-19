@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Register - Secure Auth Demo{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="form-container">
+    <!-- Back link -->
+    <a href="/" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Back to home
+    </a>
+
+    <!-- Form card -->
+    <div class="form-card">
+      <!-- Header -->
+      <div class="form-header">
+        <div class="form-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+        </div>
+        <h1 class="form-title">Create an account</h1>
+        <p class="form-subtitle">Register to explore the security demo</p>
+      </div>
+
+      <!-- Feedback -->
+      {% if error %}
+      <div class="feedback error">
+        {{ error }}
+      </div>
+      {% endif %}
+
+      <!-- Form -->
+      <form id="register-form" method="POST" action="/register">
+        <div class="form-group">
+          <label for="reg-username" class="form-label">Username</label>
+          <input id="reg-username" name="username" type="text" class="form-input" placeholder="Choose a username" autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password" class="form-label">Password</label>
+          <div class="form-input-wrapper">
+            <input id="reg-password" name="password" type="password" class="form-input has-toggle" placeholder="Create a password" autocomplete="new-password">
+            <button type="button" id="toggle-reg-password" class="password-toggle" aria-label="Show password">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div id="password-strength" style="display: none;"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-confirm" class="form-label">Confirm Password</label>
+          <div class="form-input-wrapper">
+            <input id="reg-confirm" type="password" class="form-input has-toggle" placeholder="Confirm your password" autocomplete="new-password">
+            <button type="button" id="toggle-reg-confirm" class="password-toggle" aria-label="Show password">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p id="password-mismatch" class="password-mismatch" style="display: none;">Passwords do not match</p>
+        </div>
+
+        <button type="submit" id="register-submit-btn" class="btn btn-primary btn-full" style="margin-top: 0.5rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+          Create Account
+        </button>
+      </form>
+
+      <div class="form-separator"></div>
+
+      <p class="form-footer-text">
+        Already have an account? <a href="/login">Sign in</a>
+      </p>
+    </div>
+
+    <!-- Security note -->
+    <div class="security-note">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      <span>Password handling depends on the active security mode</span>
+    </div>
+  </div>
+</div>
+{% endblock %}

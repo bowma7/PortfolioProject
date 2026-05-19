@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Secure Auth Demo{% endblock %}
+
+{% block content %}
+<div id="dashboard-page" class="dashboard-page">
+  <!-- Welcome banner -->
+  <div class="dashboard-welcome">
+    <div class="dashboard-welcome-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
+    <div>
+      <h1 class="dashboard-welcome-title">Welcome, <span id="dashboard-username" class="accent">User</span></h1>
+      <p class="dashboard-welcome-sub">You are signed in. Explore the demo using the Dev Tools panel on the right.</p>
+    </div>
+  </div>
+
+  <!-- Session info card -->
+  <div class="dashboard-grid">
+    <!-- Auth Details -->
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <h2>Authentication Details</h2>
+      </div>
+      <div class="dashboard-info-grid">
+        <div class="dashboard-info-row">
+          <span class="dashboard-info-label">Username</span>
+          <span id="dash-info-username" class="dashboard-info-value font-mono">--</span>
+        </div>
+        <div class="dashboard-info-row">
+          <span class="dashboard-info-label">Security Mode</span>
+          <span id="dash-info-mode" class="dashboard-info-value">--</span>
+        </div>
+        <div class="dashboard-info-row">
+          <span class="dashboard-info-label">Password Storage</span>
+          <span id="dash-info-hash" class="dashboard-info-value font-mono">--</span>
+        </div>
+        <div class="dashboard-info-row">
+          <span class="dashboard-info-label">Stored Password</span>
+          <div id="dash-info-pw-value" class="dashboard-pw-display">
+            <code class="hash-value hash-secure">--</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Session Details -->
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+        <h2>Session Details</h2>
+      </div>
+      <div class="dashboard-info-grid">
+        <div class="dashboard-info-row">
+          <span class="dashboard-info-label">Session Token</span>
+          <div id="dash-info-token" class="dashboard-pw-display">
+            <code class="hash-value hash-secure">--</code>
+          </div>
+        </div>
+        <div class="dashboard-info-row">
+          <span class="dashboard-info-label">Token Type</span>
+          <span id="dash-info-token-type" class="dashboard-info-value font-mono">--</span>
+        </div>
+        <div class="dashboard-info-row">
+          <span class="dashboard-info-label">Expires</span>
+          <span id="dash-info-expires" class="dashboard-info-value font-mono">--</span>
+        </div>
+        <div class="dashboard-info-row">
+          <span class="dashboard-info-label">Status</span>
+          <span id="dash-info-status" class="badge badge-primary" style="margin-left: 0;">Active</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What to explore next -->
+  <div class="dashboard-actions">
+    <h3 class="dashboard-actions-title">What to explore next</h3>
+    <div class="dashboard-actions-grid">
+      <a href="/database" class="dashboard-action-card">
+        <div class="dashboard-action-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        </div>
+        <div>
+          <p class="dashboard-action-title">View Database</p>
+          <p class="dashboard-action-desc">See how your password is stored in the database</p>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="dashboard-action-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="https://owasp.org/" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="dashboard-action-card">
+
+        <div class="dashboard-action-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+        </div>
+
+        <div>
+          <p class="dashboard-action-title">OWASP – Further Reading</p>
+          <p class="dashboard-action-desc">
+            Explore real-world web vulnerabilities and security best practices.
+          </p>
+        </div>
+
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"
+            class="dashboard-action-arrow">
+          <path d="M5 12h14"/>
+          <path d="m12 5 7 7-7 7"/>
+        </svg>
+
+      </a>
+      <button id="logout-action" class="dashboard-action-card dashboard-action-logout">
+        <div class="dashboard-action-icon dashboard-action-icon-logout">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        </div>
+        <div>
+          <p class="dashboard-action-title">Sign Out</p>
+          <p class="dashboard-action-desc">Clear your session and return to the welcome page</p>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="dashboard-action-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}

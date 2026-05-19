@@ -1,0 +1,2 @@
+# .gitignore database (keeps local changes persitant assuming users.db exists in root)
+users.db

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Database Inspector - Secure Auth Demo{% endblock %}
+
+{% block content %}
+<div id="database-page" class="db-page">
+  <!-- Back link -->
+  <a href="/" class="back-link" style="margin-bottom: 1.5rem; display: inline-flex;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    Back to home
+  </a>
+
+  <!-- Page header -->
+  <div class="db-header">
+    <div class="db-header-left">
+      <div class="db-header-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+      </div>
+      <div>
+        <h1>Database Inspector</h1>
+        <p>View stored data across security modes</p>
+      </div>
+    </div>
+    <button id="db-refresh-btn" class="btn btn-secondary btn-sm">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      Refresh
+    </button>
+  </div>
+  <div>
+    <p class="db-note">
+      This interface is provided for demonstration purposes only. It exposes internal application data to help visualize how authentication and session management behave under different security models. In a real-world application, this level of access would never be available to end users.
+    </p>
+  </div>
+  <!-- Mode selector -->
+  <div class="mode-selector-bar">
+    <button class="mode-selector-btn active-secure" data-mode="secure">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      Secure
+    </button>
+    <button class="mode-selector-btn" data-mode="insecure">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      Insecure
+    </button>
+    <button class="mode-selector-btn" data-mode="worst_case">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20"/><path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c.9-.3 1.73-.7 2.5-1.16"/><path d="M22 13V6a1 1 0 0 0-1-1c-2 0-4.5-1.2-6.24-2.72a1.17 1.17 0 0 0-1.52 0C12.4 3.05 11.56 3.6 10.7 4"/></svg>
+      Worst Case
+    </button>
+  </div>
+
+  <!-- Warning banner -->
+  <div id="db-warning-banner" class="warning-banner" style="display: none;"></div>
+
+  <!-- Tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="users">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      users
+      <span id="users-count" class="badge badge-secondary">3</span>
+    </button>
+    <button class="tab-btn" data-tab="sessions">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+      sessions
+      <span id="sessions-count" class="badge badge-secondary">2</span>
+    </button>
+  </div>
+
+  <!-- Users Tab -->
+  <div id="tab-users" class="tab-content active">
+    <div class="data-table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>id</th>
+            <th>username</th>
+            <th id="pw-column-header">password</th>
+            <th>storage mode</th>
+          </tr>
+        </thead>
+        <tbody id="users-table-body">
+          <!-- Rendered by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Sessions Tab -->
+  <div id="tab-sessions" class="tab-content">
+    <div id="sessions-content">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Schema Info -->
+  <div class="schema-section">
+    <h3 class="schema-title">Schema Info</h3>
+    <div class="schema-grid">
+      <div class="schema-box">
+        <p class="schema-box-title">CREATE TABLE users</p>
+        <pre>  id          INTEGER PRIMARY KEY
+  username    TEXT UNIQUE NOT NULL
+  password_hash TEXT NOT NULL
+  created_at  DATETIME DEFAULT NOW</pre>
+      </div>
+      <div class="schema-box">
+        <p class="schema-box-title">CREATE TABLE sessions</p>
+        <pre>  id            INTEGER PRIMARY KEY
+  user_id       INTEGER REFERENCES users
+  session_token TEXT UNIQUE NOT NULL
+  expires_at    DATETIME NOT NULL</pre>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

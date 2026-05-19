@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  auth-app:
+    build: .
+    container_name: secure-auth-demo
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+      - ./data:/app/data
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
